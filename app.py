@@ -95,8 +95,12 @@ provider = st.sidebar.selectbox("Select Model Provider", ["groq", "openrouter"],
 
 # Fetch key from environment or secrets or user input
 env_key = Config.get_api_key(provider)
-if not env_key and provider in st.secrets:
-    env_key = st.secrets[provider].get("api_key", "")
+if not env_key:
+    try:
+        if provider in st.secrets:
+            env_key = st.secrets[provider].get("api_key", "")
+    except Exception:
+        env_key = ""
 
 api_key = st.sidebar.text_input(
     f"{provider.upper()} API Key",
