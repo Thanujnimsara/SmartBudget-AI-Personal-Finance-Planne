@@ -2,8 +2,8 @@
 
 > **Horizon Campus — Faculty of Information Technology**  
 > **IT41043 — Intelligent Systems (Agentic AI) Assignment**  
-> **Live Streamlit App:** [SmartBudget AI on Streamlit Cloud](https://streamlit.io) *(Replace with your live Streamlit URL upon deployment)*  
-> **Repository:** [GitHub Repository](https://github.com/your-username/smartbudget-ai)  
+> **Live Streamlit App:** [SmartBudget AI on Streamlit Cloud](https://share.streamlit.io/)  
+> **Repository:** [GitHub Repository](https://github.com/Thanujnimsara/SmartBudget-AI-Personal-Finance-Planne)  
 
 ---
 
@@ -75,14 +75,14 @@ sequenceDiagram
 
 ## ⚡ 4. Model Selection Strategy & Comparison
 
-To balance **latency, token cost, and reasoning quality**, models are selected per sub-task:
+To balance **latency, token cost, context window, and reasoning quality**, models are deliberately selected per sub-task:
 
-| Sub-task | Model (Provider) | Latency | Cost / 1M Tokens | Reasoning Quality | Justification |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Intent Routing** | `llama-3.1-8b-instant` (Groq) | ~100 ms | $0.05 / near-free | Moderate | Extremely low latency and minimal cost for quick classification. |
-| **Budget Math Calculations** | Python Tool Engine | < 5 ms | $0.00 | Deterministic | Math operations require 100% precision without LLM hallucination. |
-| **Deep Advice Synthesis** | `llama-3.3-70b-versatile` (Groq) / `claude-3.5-sonnet` (OpenRouter) | ~500 ms | $0.59 / $3.00 | Superior | Deep financial reasoning and nuanced strategy synthesis require a high-parameter model. |
-| **Reflection / Self-Critique** | `llama-3.3-70b-versatile` (Groq) | ~350 ms | $0.59 | High | Evaluates safety constraints and refines draft advice. |
+| Sub-task | Model Name | Provider | Cost / 1M Tokens | Latency | Context Window | Reason for Choosing |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Intent Routing & Classification** | `llama-3.1-8b-instant` | Groq | $0.05 / near-free | ~100 ms | 128k tokens | Extremely low latency and minimal cost for simple intent classification. |
+| **Budget Math Calculations** | Python Tool Engine | Local Native | $0.00 | < 5 ms | Infinite | Deterministic math operations require 100% precision without LLM hallucination. |
+| **Deep Reasoning Strategy** | `llama-3.3-70b-versatile` / `claude-3.5-sonnet` | Groq / OpenRouter | $0.59 / $3.00 | ~500 ms | 128k / 200k tokens | Deep financial reasoning and nuanced advice synthesis require a high-capacity model. |
+| **Reflection / Self-Critique** | `llama-3.3-70b-versatile` | Groq | $0.59 | ~350 ms | 128k tokens | High reasoning capacity needed to audit advice against financial safety rules. |
 
 ---
 
